@@ -1,6 +1,6 @@
 # OpenAgent contributor map
 OpenAgent is a Tauri 2 app: SvelteKit owns UI, `crates/` owns public product Rust, `sdk/typescript` owns public clients,
-`runtime` is the private execution submodule, and `src-tauri` is a thin desktop host. The project is in active debugging; do
+`runtime` is the public execution submodule, and `src-tauri` is a thin desktop host. The project is in active debugging; do
 not add compatibility paths unless the task explicitly requires them.
 
 Keep this file at or below 150 lines. It is a routing map and repository boundary, not a complete development manual. Put product behavior, architecture,
@@ -76,7 +76,7 @@ state under `~/.openagent`.
 ## Repository boundaries
 - `crates/` owns public App, settings, and protocol; follow `crates/AGENTS.md`. Register Rust source in `.githooks/public-product-sources.txt`.
 - `sdk/typescript/` is public client source owned by this repository. Keep it behavior-free.
-- `runtime/` pins the private `openagent-runtime` repository. Commit and push Runtime changes there first,
+- `runtime/` pins the public `openagent-runtime` repository. Commit and push Runtime changes there first,
   then commit only its gitlink and required host/frontend integration here.
 - `plugins/` contains independent ignored repositories; `plugins/dev-index.json`
   subscribes to their branches. Plugin updates require no parent gitlink or release.
@@ -140,7 +140,7 @@ layout-stable skeleton.
   procedures in the triggering skill, and Runtime internals in `runtime/`.
 - Automation JavaScript is checked through the repository TypeScript config;
   add explicit JSDoc types where inference cannot establish safe boundaries.
-- Treat the private submodule revision as release-relevant source input.
+- Treat the Runtime submodule revision as release-relevant source input.
 - Verify visible UI changes in the real Tauri window with the changed module's
   `tauri-pilot` black-box scenario, including light/dark themes and Chinese/English where applicable. See `.agents/skills/openagent-desktop-host/references/native-verification.md`.
 

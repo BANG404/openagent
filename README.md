@@ -18,7 +18,7 @@
 
 OpenAgent combines a streaming chat interface with an agent that can inspect projects, edit files, run commands, and use external tools. Choose your model service and workspace, keep conversation history and application data on your device, and extend the agent with skills, roles, MCP servers, and plugins.
 
-The desktop application targets Windows, macOS, and Linux. It uses Svelte 5 with SvelteKit 2 for the interface and Tauri 2 for the native shell. Product bootstrap, settings, protocol and typed clients are public source in this repository. The private Rust execution engine runs as a supervised `openagent-server` binary over authenticated loopback HTTP/SSE.
+The desktop application targets Windows, macOS, and Linux. It uses Svelte 5 with SvelteKit 2 for the interface and Tauri 2 for the native shell. Product bootstrap, settings, protocol, typed clients, and the Rust execution engine are public source across this repository and its `runtime/` submodule. The engine runs as a supervised `openagent-server` binary over authenticated loopback HTTP/SSE.
 
 ## What you can do
 
@@ -133,15 +133,15 @@ bun run dev:desktop
 The TypeScript SDK is checked in under `sdk/typescript`. Browser-only development
 needs `bun install --frozen-lockfile` and `bun run dev:frontend`.
 Desktop preparation downloads signed Runtime and helpers matching `HEAD:runtime`
-without initializing private submodules. Select a desktop release kit with
+without initializing source submodules. Select a desktop release kit with
 `bun run dev:prepare --release vX.Y.Z`; its Runtime source must match the pin.
 Interrupted downloads resume; desktop launch rechecks cached executable bytes.
 See [public development kits](.agents/skills/openagent-release-engineering/references/public-development.md).
 
 ### SDK source and delivery
 
-With private Runtime access, use `bun run prepare:worktree:dev`, then
-`bun run dev:desktop:source` for private source watching and Runtime rebuilding. Keep the
+For Runtime source watching and rebuilding, use `bun run prepare:worktree:dev`, then
+`bun run dev:desktop:source`. Keep the
 default directory on `main` for debugging; use isolated OWT worktrees for
 changes and release tags for reproducible product versions.
 
@@ -179,12 +179,12 @@ flowchart LR
 | `src-tauri/`         | Native host adapters, resource protocols, process supervision, and packaging.         |
 | `sdk/typescript/`    | Public typed SDK clients and transports.                                              |
 | `crates/`            | Public App, configuration and protocol libraries; no execution engine.                |
-| `runtime/`           | Pinned private Runtime source.                                                        |
+| `runtime/`           | Pinned public Runtime source.                                                         |
 | `plugins/`           | Independent plugin checkouts and branch subscriptions.                                |
 | `scripts/`, `tests/` | Preparation, checks, release automation, and deterministic verification.              |
 | `.agents/skills/`    | Focused architecture contracts and contributor workflows.                             |
 
-The host remains thin; execution state machines and conversation storage belong to Runtime. Public builds require no private source. Private source development compiles the pinned engine separately; the host always uses its authenticated process boundary.
+The host remains thin; execution state machines and conversation storage belong to Runtime. Public builds can use the pinned source or verified Runtime binaries. The host always uses its authenticated process boundary.
 
 ### Contribute
 
